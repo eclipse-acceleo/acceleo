@@ -99,7 +99,8 @@ public final class AQLHelpContentUtils {
 
 					if (!isOperator) {
 						if (isCollection((Class<?>)argType)) {
-							result.append("->");
+							// Preserve the literal operator and the existing AsciiDoc section IDs.
+							result.append("&#45;>");
 						} else {
 							result.append(".");
 						}
@@ -212,8 +213,8 @@ public final class AQLHelpContentUtils {
 
 					Example[] examples = serviceDocumentation.examples();
 					for (Example example : examples) {
-						servicesSection.append("| `").append(example.expression().replace("|", "\\|")).append(
-								"` | `").append(example.result().replace("|", "\\|")).append("`").append(LS);
+						servicesSection.append("| `").append(escapeExampleCell(example.expression())).append(
+								"` | `").append(escapeExampleCell(example.result())).append("`").append(LS);
 
 						Other[] otherExamples = example.others();
 						for (Other otherExample : otherExamples) {
@@ -228,8 +229,8 @@ public final class AQLHelpContentUtils {
 						servicesSection.append("| *Language* | *Expression* | *Result*").append(LS);
 						for (Other alternate : others) {
 							servicesSection.append("| `").append(alternate.language().replace("|", "\\|"))
-									.append("` | `").append(alternate.expression().replace("|", "\\|"))
-									.append("` | `").append(alternate.result().replace("|", "\\|")).append(
+									.append("` | `").append(escapeExampleCell(alternate.expression()))
+									.append("` | `").append(escapeExampleCell(alternate.result())).append(
 											"`").append(LS);
 						}
 						servicesSection.append("|===").append(LS).append(LS);
@@ -241,6 +242,10 @@ public final class AQLHelpContentUtils {
 		buffers.add(servicesSection);
 
 		return buffers;
+	}
+
+	private static String escapeExampleCell(String text) {
+		return text.replace("|", "\\|").replace("->", "\\->");
 	}
 
 	/**

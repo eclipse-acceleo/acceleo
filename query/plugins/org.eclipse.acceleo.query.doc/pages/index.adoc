@@ -52,20 +52,20 @@ If the attribute or the reference is multi-valued, then `self.parents` will retu
 
 Calls can be chained, as such `self.parents.name` will return a collection containing the names of the parents.
 
-If one want to access the collection itself, then the separator `->` must be used, as such `self.parents.name->size()` will return the number of elements in the collection whereas `self.parents.name.size()` will return a collection containing 
+If one want to access the collection itself, then the separator `\->` must be used, as such `self.parents.name\->size()` will return the number of elements in the collection whereas `self.parents.name.size()` will return a collection containing
 the sizes of each name.  
 
 AQL can also call methods modeled as EOperations or defined through Java services. The syntax denoting such a call is `.` for instance `self.someCall()` will call the *someCall* method and return the result.
 
 === Working with collections
 
-Filtering a collection is generally done using either `->filter(..)` to keep elements of a given type or `->select(..)` to keep elements which are validating a given condition.
+Filtering a collection is generally done using either `\->filter(..)` to keep elements of a given type or `\->select(..)` to keep elements which are validating a given condition.
 
-With `self` being an instance of *Family*, `self.members->filter(family::Man)`  will return all the members of the family which are mens and `self.members->select( p | p.name.startsWith('A'))` will return all the members of the family which have a name starting by the letter 'A'.
+With `self` being an instance of *Family*, `self.members\->filter(family::Man)`  will return all the members of the family which are mens and `self.members\->select( p | p.name.startsWith('A'))` will return all the members of the family which have a name starting by the letter 'A'.
 
-To access an element at a particular index you can use the operation `->at(..)`; `self.members->at(1)` will return the first person which is a member of the family (in that specific case it is probably better to use `self.members->first()`
+To access an element at a particular index you can use the operation `\->at(..)`; `self.members\->at(1)` will return the first person which is a member of the family (in that specific case it is probably better to use `self.members\->first()`
 
-AQL has two kinds of collections, a `Sequence` which is a list, or an `OrderedSet` which does not allow doubles. You can convert a `Sequence` to an `OrderedSet` by as such : `self.members->asSet()`
+AQL has two kinds of collections, a `Sequence` which is a list, or an `OrderedSet` which does not allow doubles. You can convert a `Sequence` to an `OrderedSet` by as such : `self.members\->asSet()`
 
 You can also define a collection by extension using the following syntax: 
 
@@ -135,7 +135,7 @@ One use `eContainer()` to go up in the parent. The `eContents()` axes is its cou
 
 image:images/self-econtents-select-name-id.jpg[]
 
-The `select(...)` service can be used to filter elements from a list by veryfing a predicate. In the query `self.eContents()->select(p | p.name = 'id')` the query only returns the elements which have a name equal to *"id"*, in this case a single element.
+The `select(...)` service can be used to filter elements from a list by veryfing a predicate. In the query `self.eContents()\->select(p | p.name = 'id')` the query only returns the elements which have a name equal to *"id"*, in this case a single element.
 
 image:images/self-econtents-select-name-notid.jpg[]
 
@@ -143,7 +143,7 @@ Equality is checked with a single `=`, inequality is expressed with the operator
 
 image:images/self-econtents-select-visibility.jpg[]
 
-Comparing values with an enumeration is slightly different as the enumeration value should be explicitely qualified. In the `self.eContents()->select(p | p.visibility =  uml::VisibilityKind::private )` query the expression `uml::VisibilityKind::private` denotes the enumeration literal named *private* which is contained in the *VisibilityKind* enumeration of the *uml* metamodel.
+Comparing values with an enumeration is slightly different as the enumeration value should be explicitely qualified. In the `self.eContents()\->select(p | p.visibility =  uml::VisibilityKind::private )` query the expression `uml::VisibilityKind::private` denotes the enumeration literal named *private* which is contained in the *VisibilityKind* enumeration of the *uml* metamodel.
 
 ==== eAllContents()
 
@@ -450,7 +450,7 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->add(Sequence{'d', 'e'})` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
+| `Sequence{'a', 'b', 'c'}\->add(Sequence{'d', 'e'})` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
 | `Sequence{'a', 'b', 'c'} + OrderedSet{'c', 'e'}` | `Sequence{'a', 'b', 'c', 'c', 'e'}`
 |===
 
@@ -459,7 +459,7 @@ Parameters:
 |===
 | *Language* | *Expression* | *Result*
 | `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'} + Sequence{'d', 'e'}` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
-| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}->addAll(OrderedSet{'c', 'e'})` | `Sequence{'a', 'b', 'c', 'c', 'e'}`
+| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}\->addAll(OrderedSet{'c', 'e'})` | `Sequence{'a', 'b', 'c', 'c', 'e'}`
 |===
 
 
@@ -481,11 +481,11 @@ Parameters:
 
 |===
 | *Language* | *Expression* | *Result*
-| `Acceleo 3 (MTL)` | `OrderedSet{'a', 'b', 'c'}->addAll(OrderedSet{'c', 'b', 'f'})` | `OrderedSet{'a', 'b', 'c', 'f'}`
+| `Acceleo 3 (MTL)` | `OrderedSet{'a', 'b', 'c'}\->addAll(OrderedSet{'c', 'b', 'f'})` | `OrderedSet{'a', 'b', 'c', 'f'}`
 |===
 
 
-==== Collection->any( x | ... ) : Object
+==== Collection&#45;>any( x | ... ) : Object
 
 Gets the first element in the current collection for which the value returned by the lambda evaluates to "true".
 
@@ -496,11 +496,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->any(str \| str.size() = 1)` | `'a'`
+| `Sequence{'a', 'b', 'c'}\->any(str \| str.size() = 1)` | `'a'`
 |===
 
 
-==== Sequence->append(Object) : Sequence
+==== Sequence&#45;>append(Object) : Sequence
 
 Inserts the given object in a copy of the given sequence at the last position.
 
@@ -511,11 +511,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->append('f')` | `Sequence{'a', 'b', 'c', 'f'}`
+| `Sequence{'a', 'b', 'c'}\->append('f')` | `Sequence{'a', 'b', 'c', 'f'}`
 |===
 
 
-==== OrderedSet->append(Object) : OrderedSet
+==== OrderedSet&#45;>append(Object) : OrderedSet
 
 Inserts the given object in a copy of the given set at the last position. If the set already contained the given object, it is moved to the last position.
 
@@ -526,12 +526,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->append('f')` | `OrderedSet{'a', 'b', 'c', 'f'}`
-| `OrderedSet{'a', 'b', 'c'}->append('b')` | `OrderedSet{'a', 'c', 'b'}`
+| `OrderedSet{'a', 'b', 'c'}\->append('f')` | `OrderedSet{'a', 'b', 'c', 'f'}`
+| `OrderedSet{'a', 'b', 'c'}\->append('b')` | `OrderedSet{'a', 'c', 'b'}`
 |===
 
 
-==== Collection->asOrderedSet() : OrderedSet
+==== Collection&#45;>asOrderedSet() : OrderedSet
 
 Returns a set representation of the specified collection. Returns the same object if it is a set already. This operation has the same behavior as "asSet()"
 
@@ -541,12 +541,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->asOrderedSet()` | `OrderedSet{'a', 'b', 'c'}`
-| `Sequence{'a', 'b', 'c'}->asOrderedSet()` | `OrderedSet{'a', 'b', 'c'}`
+| `OrderedSet{'a', 'b', 'c'}\->asOrderedSet()` | `OrderedSet{'a', 'b', 'c'}`
+| `Sequence{'a', 'b', 'c'}\->asOrderedSet()` | `OrderedSet{'a', 'b', 'c'}`
 |===
 
 
-==== Collection->asSequence() : Sequence
+==== Collection&#45;>asSequence() : Sequence
 
 Returns a sequence representation of the specified collection. Returns the same object if it is already a sequence.
 
@@ -556,12 +556,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->asSequence()` | `Sequence{'a', 'b', 'c'}`
-| `Sequence{'a', 'b', 'c'}->asSequence()` | `Sequence{'a', 'b', 'c'}`
+| `OrderedSet{'a', 'b', 'c'}\->asSequence()` | `Sequence{'a', 'b', 'c'}`
+| `Sequence{'a', 'b', 'c'}\->asSequence()` | `Sequence{'a', 'b', 'c'}`
 |===
 
 
-==== Collection->asSet() : OrderedSet
+==== Collection&#45;>asSet() : OrderedSet
 
 Returns a set representation of the specified collection. Returns the same object if it is already a set.
 
@@ -571,12 +571,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->asSet()` | `OrderedSet{'a', 'b', 'c'}`
-| `Sequence{'a', 'b', 'c', 'c', 'a'}->asSet()` | `OrderedSet{'a', 'b', 'c'}`
+| `OrderedSet{'a', 'b', 'c'}\->asSet()` | `OrderedSet{'a', 'b', 'c'}`
+| `Sequence{'a', 'b', 'c', 'c', 'a'}\->asSet()` | `OrderedSet{'a', 'b', 'c'}`
 |===
 
 
-==== Sequence->at(Integer) : Object
+==== Sequence&#45;>at(Integer) : Object
 
 Returns the element at the specified position in the sequence.
 
@@ -587,12 +587,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->at(1)` | `'a'`
-| `Sequence{'a', 'b', 'c'}->at(2)` | `'b'`
+| `Sequence{'a', 'b', 'c'}\->at(1)` | `'a'`
+| `Sequence{'a', 'b', 'c'}\->at(2)` | `'b'`
 |===
 
 
-==== OrderedSet->at(Integer) : Object
+==== OrderedSet&#45;>at(Integer) : Object
 
 Returns the element at the specified position in the set.
 
@@ -603,12 +603,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->at(1)` | `'a'`
-| `OrderedSet{'a', 'b', 'c'}->at(2)` | `'b'`
+| `OrderedSet{'a', 'b', 'c'}\->at(1)` | `'a'`
+| `OrderedSet{'a', 'b', 'c'}\->at(2)` | `'b'`
 |===
 
 
-==== Collection->closure( x | ... ) : OrderedSet{Object}
+==== Collection&#45;>closure( x | ... ) : OrderedSet{Object}
 
 Returns a set containing the result of applying "lambda" recursively.
 
@@ -619,11 +619,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{eCls}->closure(e \| e.eContainer())` | `Sequence{subEPkg, ePkg, rootEPkg}`
+| `Sequence{eCls}\->closure(e \| e.eContainer())` | `Sequence{subEPkg, ePkg, rootEPkg}`
 |===
 
 
-==== Sequence->collect( x | ... ) : Sequence{Object}
+==== Sequence&#45;>collect( x | ... ) : Sequence{Object}
 
 Returns a sequence containing the result of applying "lambda" on all elements contained in the current sequence, maintaining order.
 
@@ -634,11 +634,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->collect(str \| str.toUpper())` | `Sequence{'A', 'B', 'C'}`
+| `Sequence{'a', 'b', 'c'}\->collect(str \| str.toUpper())` | `Sequence{'A', 'B', 'C'}`
 |===
 
 
-==== OrderedSet->collect( x | ... ) : OrderedSet{Object}
+==== OrderedSet&#45;>collect( x | ... ) : OrderedSet{Object}
 
 Returns a set containing the result of applying "lambda" on all elements contained in the current set, maintaining order.
 
@@ -649,11 +649,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->collect(str \| str.toUpper())` | `OrderedSet{'A', 'B', 'C'}`
+| `OrderedSet{'a', 'b', 'c'}\->collect(str \| str.toUpper())` | `OrderedSet{'A', 'B', 'C'}`
 |===
 
 
-==== Sequence->concat(Collection) : Sequence
+==== Sequence&#45;>concat(Collection) : Sequence
 
 Returns the concatenation of the current sequence with the given collection.
 
@@ -664,18 +664,18 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->concat(Sequence{'d', 'e'})` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
+| `Sequence{'a', 'b', 'c'}\->concat(Sequence{'d', 'e'})` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
 |===
 
 *In other languages*
 
 |===
 | *Language* | *Expression* | *Result*
-| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}->addAll(Sequence{'d', 'e'})` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
+| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}\->addAll(Sequence{'d', 'e'})` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
 |===
 
 
-==== OrderedSet->concat(Collection) : OrderedSet
+==== OrderedSet&#45;>concat(Collection) : OrderedSet
 
 Returns the concatenation of the current set with the given collection.
 
@@ -686,18 +686,18 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->concat(Sequence{'d', 'e'})` | `OrderedSet{'a', 'b', 'c', 'd', 'e'}`
+| `OrderedSet{'a', 'b', 'c'}\->concat(Sequence{'d', 'e'})` | `OrderedSet{'a', 'b', 'c', 'd', 'e'}`
 |===
 
 *In other languages*
 
 |===
 | *Language* | *Expression* | *Result*
-| `Acceleo 3 (MTL)` | `OrderedSet{'a', 'b', 'c'}->addAll(Sequence{'d', 'e'})` | `OrderedSet{'a', 'b', 'c', 'd', 'e'}`
+| `Acceleo 3 (MTL)` | `OrderedSet{'a', 'b', 'c'}\->addAll(Sequence{'d', 'e'})` | `OrderedSet{'a', 'b', 'c', 'd', 'e'}`
 |===
 
 
-==== Sequence{Object}->count(Object) : Integer
+==== Sequence{Object}&#45;>count(Object) : Integer
 
 Counts the number of occurrences of the given object in the given sequence
 
@@ -708,12 +708,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->count('d')` | `0`
-| `Sequence{'a', 'b', 'c'}->count('a')` | `1`
+| `Sequence{'a', 'b', 'c'}\->count('d')` | `0`
+| `Sequence{'a', 'b', 'c'}\->count('a')` | `1`
 |===
 
 
-==== OrderedSet->count(Object) : Integer
+==== OrderedSet&#45;>count(Object) : Integer
 
 Returns "1" if the current set contains the given object, "0" otherwise.
 
@@ -724,12 +724,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->count('d')` | `0`
-| `OrderedSet{'a', 'b', 'c'}->count('a')` | `1`
+| `OrderedSet{'a', 'b', 'c'}\->count('d')` | `0`
+| `OrderedSet{'a', 'b', 'c'}\->count('a')` | `1`
 |===
 
 
-==== Sequence->dropRight(Integer) : Sequence
+==== Sequence&#45;>dropRight(Integer) : Sequence
 
 Returns a sequence of elements before the given index in the given sequence
 
@@ -740,11 +740,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->dropRight(2)` | `Sequence{'a'}`
+| `Sequence{'a', 'b', 'c'}\->dropRight(2)` | `Sequence{'a'}`
 |===
 
 
-==== OrderedSet->dropRight(Integer) : OrderedSet
+==== OrderedSet&#45;>dropRight(Integer) : OrderedSet
 
 Returns a set of elements before the given index in the given set
 
@@ -755,11 +755,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->dropRight(2)` | `OrderedSet{'a'}`
+| `OrderedSet{'a', 'b', 'c'}\->dropRight(2)` | `OrderedSet{'a'}`
 |===
 
 
-==== Sequence->drop(Integer) : Sequence
+==== Sequence&#45;>drop(Integer) : Sequence
 
 Returns a sequence of elements after the given index in the given sequence
 
@@ -770,11 +770,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->drop(2)` | `Sequence{'c'}`
+| `Sequence{'a', 'b', 'c'}\->drop(2)` | `Sequence{'c'}`
 |===
 
 
-==== OrderedSet->drop(Integer) : OrderedSet
+==== OrderedSet&#45;>drop(Integer) : OrderedSet
 
 Returns a set of elements after the given index in the given set
 
@@ -785,11 +785,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->drop(2)` | `OrderedSet{'c'}`
+| `OrderedSet{'a', 'b', 'c'}\->drop(2)` | `OrderedSet{'c'}`
 |===
 
 
-==== Collection->endsWith(Collection) : Boolean
+==== Collection&#45;>endsWith(Collection) : Boolean
 
 Returns "true" if the sequence ends with other, "false" otherwise
 
@@ -800,11 +800,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->endsWith(Sequence{'b', 'c'})` | `true`
+| `Sequence{'a', 'b', 'c'}\->endsWith(Sequence{'b', 'c'})` | `true`
 |===
 
 
-==== Collection->excludesAll(Collection) : Boolean
+==== Collection&#45;>excludesAll(Collection) : Boolean
 
 Indicates if no elements from the second collection are contained in the first collection
 
@@ -815,12 +815,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b'}->excludesAll(OrderedSet{'f'})` | `true`
-| `Sequence{'a', 'b'}->excludesAll(OrderedSet{'a', 'f'})` | `false`
+| `Sequence{'a', 'b'}\->excludesAll(OrderedSet{'f'})` | `true`
+| `Sequence{'a', 'b'}\->excludesAll(OrderedSet{'a', 'f'})` | `false`
 |===
 
 
-==== Collection->excludes(Object) : Boolean
+==== Collection&#45;>excludes(Object) : Boolean
 
 Indicates if the given collection doesn't contain the given object.
 
@@ -831,12 +831,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->excludes('a')` | `false`
-| `Sequence{'a', 'b', 'c'}->excludes('d')` | `true`
+| `Sequence{'a', 'b', 'c'}\->excludes('a')` | `false`
+| `Sequence{'a', 'b', 'c'}\->excludes('d')` | `true`
 |===
 
 
-==== Sequence->excluding(Object) : Sequence
+==== Sequence&#45;>excluding(Object) : Sequence
 
 Removes the given object from the current sequence.
 
@@ -847,11 +847,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->excluding('c')` | `Sequence{'a', 'b'}`
+| `Sequence{'a', 'b', 'c'}\->excluding('c')` | `Sequence{'a', 'b'}`
 |===
 
 
-==== OrderedSet->excluding(Object) : OrderedSet
+==== OrderedSet&#45;>excluding(Object) : OrderedSet
 
 Removes the given object from the current set.
 
@@ -862,11 +862,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->excluding('c')` | `OrderedSet{'a', 'b'}`
+| `OrderedSet{'a', 'b', 'c'}\->excluding('c')` | `OrderedSet{'a', 'b'}`
 |===
 
 
-==== Collection->exists( x | ... ) : Boolean
+==== Collection&#45;>exists( x | ... ) : Boolean
 
 Indicates if it exists an object from the given collection for which the given lambda evaluates to "true"
 
@@ -877,11 +877,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->exists(str \| str.size() > 5)` | `false`
+| `Sequence{'a', 'b', 'c'}\->exists(str \| str.size() > 5)` | `false`
 |===
 
 
-==== Sequence->filter(Class) : Sequence
+==== Sequence&#45;>filter(Class) : Sequence
 
 Keeps only instances of the given primitive type (String, Integer, Real, Boolean) from the given sequence.
 
@@ -892,11 +892,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 1, 3.14}->filter(String)` | `Sequence{'a'}`
+| `Sequence{'a', 1, 3.14}\->filter(String)` | `Sequence{'a'}`
 |===
 
 
-==== Sequence->filter(EClassifier) : Sequence
+==== Sequence&#45;>filter(EClassifier) : Sequence
 
 Keeps only instances of the given EClassifier in the given sequence.
 
@@ -907,12 +907,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{anEClass, anEAttribute, anEReference}->filter(ecore::EClass)` | `Sequence{anEClass}`
-| `Sequence{anEClass, anEAttribute}->filter(ecore::EStructuralFeature)` | `Sequence{anEAttribute}`
+| `Sequence{anEClass, anEAttribute, anEReference}\->filter(ecore::EClass)` | `Sequence{anEClass}`
+| `Sequence{anEClass, anEAttribute}\->filter(ecore::EStructuralFeature)` | `Sequence{anEAttribute}`
 |===
 
 
-==== Sequence->filter(OrderedSet{EClassifier}) : Sequence
+==== Sequence&#45;>filter(OrderedSet{EClassifier}) : Sequence
 
 Keeps only instances of the given EClassifier in the given sequence.
 
@@ -923,12 +923,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{anEClass, anEAttribute, anEReference}->filter({ecore::EClass \| ecore::EReference})` | `Sequence{anEClass, anEReference}`
-| `Sequence{anEClass, anEAttribute, anEPackage}->filter({ecore::EStructuralFeature \| ecore::EPacakge})` | `Sequence{anEAttribute, anEPackage}`
+| `Sequence{anEClass, anEAttribute, anEReference}\->filter({ecore::EClass \| ecore::EReference})` | `Sequence{anEClass, anEReference}`
+| `Sequence{anEClass, anEAttribute, anEPackage}\->filter({ecore::EStructuralFeature \| ecore::EPacakge})` | `Sequence{anEAttribute, anEPackage}`
 |===
 
 
-==== OrderedSet->filter(Class) : OrderedSet
+==== OrderedSet&#45;>filter(Class) : OrderedSet
 
 Keeps only instances of the given primitive type (String, Integer, Real, Boolean) from the given set.
 
@@ -939,11 +939,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 1, 3.14}->filter(String)` | `OrederedSet{'a'}`
+| `OrderedSet{'a', 1, 3.14}\->filter(String)` | `OrederedSet{'a'}`
 |===
 
 
-==== OrderedSet->filter(EClassifier) : OrderedSet
+==== OrderedSet&#45;>filter(EClassifier) : OrderedSet
 
 Keeps only instances of the given EClassifier from the given set.
 
@@ -954,12 +954,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{anEClass, anEAttribute, anEReference}->filter(ecore::EClass)` | `OrederedSet{anEClass}`
-| `OrderedSet{anEClass, anEAttribute}->filter(ecore::EStructuralFeature)` | `OrederedSet{anEAttribute}`
+| `OrderedSet{anEClass, anEAttribute, anEReference}\->filter(ecore::EClass)` | `OrederedSet{anEClass}`
+| `OrderedSet{anEClass, anEAttribute}\->filter(ecore::EStructuralFeature)` | `OrederedSet{anEAttribute}`
 |===
 
 
-==== OrderedSet->filter(OrderedSet{EClassifier}) : OrderedSet
+==== OrderedSet&#45;>filter(OrderedSet{EClassifier}) : OrderedSet
 
 Keeps only instances of the given set of EClassifier from the given set.
 
@@ -970,12 +970,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{anEClass, anEAttribute, anEReference}->filter({ecore::EClass \| ecore::EReference})` | `OrderedSet{anEClass, anEReference}`
-| `OrderedSet{anEClass, anEAttribute, anEPackage}->filter({ecore::EStructuralFeature \| ecore::EPacakge})` | `OrderedSet{anEAttribute, anEPackage}`
+| `OrderedSet{anEClass, anEAttribute, anEReference}\->filter({ecore::EClass \| ecore::EReference})` | `OrderedSet{anEClass, anEReference}`
+| `OrderedSet{anEClass, anEAttribute, anEPackage}\->filter({ecore::EStructuralFeature \| ecore::EPacakge})` | `OrderedSet{anEAttribute, anEPackage}`
 |===
 
 
-==== Collection->first() : Object
+==== Collection&#45;>first() : Object
 
 Returns the first element of the specified Collection.
 
@@ -985,11 +985,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->first()` | `'a'`
+| `Sequence{'a', 'b', 'c'}\->first()` | `'a'`
 |===
 
 
-==== Collection->forAll( x | ... ) : Boolean
+==== Collection&#45;>forAll( x | ... ) : Boolean
 
 Indicates if all the objects from the given collection validate the given lamba
 
@@ -1000,12 +1000,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'ccc'}->forAll(str \| str.size() = 1)` | `false`
-| `Sequence{'a', 'b', 'c'}->forAll(str \| str.size() = 1)` | `false`
+| `Sequence{'a', 'b', 'ccc'}\->forAll(str \| str.size() = 1)` | `false`
+| `Sequence{'a', 'b', 'c'}\->forAll(str \| str.size() = 1)` | `false`
 |===
 
 
-==== Collection->includesAll(Collection) : Boolean
+==== Collection&#45;>includesAll(Collection) : Boolean
 
 Indicates if all elements from the second collection are contained in the first collection
 
@@ -1016,12 +1016,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->includesAll(OrderedSet{'a'})` | `true`
-| `Sequence{'a', 'b', 'c'}->includesAll(OrderedSet{'a', 'f'})` | `false`
+| `Sequence{'a', 'b', 'c'}\->includesAll(OrderedSet{'a'})` | `true`
+| `Sequence{'a', 'b', 'c'}\->includesAll(OrderedSet{'a', 'f'})` | `false`
 |===
 
 
-==== Collection->includes(Object) : Boolean
+==== Collection&#45;>includes(Object) : Boolean
 
 Indicates if the given collection contains the given object.
 
@@ -1032,12 +1032,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->includes('a')` | `true`
-| `Sequence{'a', 'b', 'c'}->includes('d')` | `false`
+| `Sequence{'a', 'b', 'c'}\->includes('a')` | `true`
+| `Sequence{'a', 'b', 'c'}\->includes('d')` | `false`
 |===
 
 
-==== Sequence->including(Object) : Sequence
+==== Sequence&#45;>including(Object) : Sequence
 
 Adds the given object to the current sequence.
 
@@ -1048,11 +1048,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->including('d')` | `Sequence{'a', 'b', 'c', 'd'}`
+| `Sequence{'a', 'b', 'c'}\->including('d')` | `Sequence{'a', 'b', 'c', 'd'}`
 |===
 
 
-==== OrderedSet->including(Object) : OrderedSet
+==== OrderedSet&#45;>including(Object) : OrderedSet
 
 Adds the given object to the current set.
 
@@ -1063,11 +1063,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->including('d')` | `OrderedSet{'a', 'b', 'c', 'd'}`
+| `OrderedSet{'a', 'b', 'c'}\->including('d')` | `OrderedSet{'a', 'b', 'c', 'd'}`
 |===
 
 
-==== Collection->indexOfSlice(Collection) : Integer
+==== Collection&#45;>indexOfSlice(Collection) : Integer
 
 Returns the index of the other collection in the given collection
 
@@ -1078,11 +1078,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->indexOfSlice(Sequence{'b', 'c'})` | `2`
+| `Sequence{'a', 'b', 'c'}\->indexOfSlice(Sequence{'b', 'c'})` | `2`
 |===
 
 
-==== Sequence->indexOf(Object) : Integer
+==== Sequence&#45;>indexOf(Object) : Integer
 
 Returns the index of the given object in the given sequence ([1..size]).
 
@@ -1093,11 +1093,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{1, 2, 3, 4}->indexOf(3)` | `3`
+| `Sequence{1, 2, 3, 4}\->indexOf(3)` | `3`
 |===
 
 
-==== OrderedSet->indexOf(Object) : Integer
+==== OrderedSet&#45;>indexOf(Object) : Integer
 
 Returns the index of the given object in the given set ([1..size]).
 
@@ -1108,11 +1108,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{1, 2, 3, 4}->indexOf(3)` | `3`
+| `OrderedSet{1, 2, 3, 4}\->indexOf(3)` | `3`
 |===
 
 
-==== Sequence->insertAt(Integer, Object) : Sequence
+==== Sequence&#45;>insertAt(Integer, Object) : Sequence
 
 Inserts the given object in a copy of the given sequence at the given position ([1..size]).
 
@@ -1124,11 +1124,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->insertAt(2, 'f')` | `Sequence{'a', 'f', 'b', 'c'}`
+| `Sequence{'a', 'b', 'c'}\->insertAt(2, 'f')` | `Sequence{'a', 'f', 'b', 'c'}`
 |===
 
 
-==== OrderedSet->insertAt(Integer, Object) : OrderedSet
+==== OrderedSet&#45;>insertAt(Integer, Object) : OrderedSet
 
 Inserts the given object in a copy of the given set at the given position ([1..size]). If the given set already contains this object, it will be moved to the accurate position.
 
@@ -1140,11 +1140,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->insertAt(2, 'f')` | `Sequence{'a', 'f', 'b', 'c'}`
+| `OrderedSet{'a', 'b', 'c'}\->insertAt(2, 'f')` | `Sequence{'a', 'f', 'b', 'c'}`
 |===
 
 
-==== Sequence->intersection(Collection) : Sequence
+==== Sequence&#45;>intersection(Collection) : Sequence
 
 Creates a sequence with elements from the given sequence that are present in both the current sequence and the given other {@code Collection}. Iteration order will match that of the current sequence. Duplicates from the first list will all be kept in the result if they also are in the second one, but duplicates from the second list will be dumped even if they are present in the first.
 
@@ -1155,11 +1155,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->intersection(OrderedSet{'a', 'f'})` | `Sequence{'a'}`
+| `Sequence{'a', 'b', 'c'}\->intersection(OrderedSet{'a', 'f'})` | `Sequence{'a'}`
 |===
 
 
-==== OrderedSet->intersection(Collection) : OrderedSet
+==== OrderedSet&#45;>intersection(Collection) : OrderedSet
 
 Creates a set with the elements from the given set that are also present in the given collection.
 
@@ -1170,11 +1170,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->intersection(OrderedSet{'a', 'f'})` | `OrderedSet{'a'}`
+| `OrderedSet{'a', 'b', 'c'}\->intersection(OrderedSet{'a', 'f'})` | `OrderedSet{'a'}`
 |===
 
 
-==== Collection->isEmpty() : Boolean
+==== Collection&#45;>isEmpty() : Boolean
 
 Returns "true" when the input collection is empty.
 
@@ -1184,12 +1184,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->isEmpty()` | `false`
-| `Sequence{}->isEmpty()` | `true`
+| `OrderedSet{'a', 'b', 'c'}\->isEmpty()` | `false`
+| `Sequence{}\->isEmpty()` | `true`
 |===
 
 
-==== Collection->isUnique( x | ... ) : Boolean
+==== Collection&#45;>isUnique( x | ... ) : Boolean
 
 Indicates if the evaluation of the given lambda gives a different value for all elements of the given collection.
 
@@ -1200,12 +1200,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->isUnique(str \| str.size())` | `false`
-| `Sequence{'a', 'bb', 'ccc'}->isUnique(str \| str.size())` | `true`
+| `Sequence{'a', 'b', 'c'}\->isUnique(str \| str.size())` | `false`
+| `Sequence{'a', 'bb', 'ccc'}\->isUnique(str \| str.size())` | `true`
 |===
 
 
-==== Collection->lastIndexOfSlice(Collection) : Integer
+==== Collection&#45;>lastIndexOfSlice(Collection) : Integer
 
 Returns the last index of the other collection in the given collection
 
@@ -1216,11 +1216,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c', 'a', 'b', 'c'}->lastIndexOfSlice(Sequence{'b', 'c'})` | `5`
+| `Sequence{'a', 'b', 'c', 'a', 'b', 'c'}\->lastIndexOfSlice(Sequence{'b', 'c'})` | `5`
 |===
 
 
-==== Sequence->lastIndexOf(Object) : Integer
+==== Sequence&#45;>lastIndexOf(Object) : Integer
 
 Returns the last index of the given object in the given sequence ([1..size]).
 
@@ -1231,11 +1231,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{1, 2, 3, 4, 3}->lastIndexOf(3)` | `5`
+| `Sequence{1, 2, 3, 4, 3}\->lastIndexOf(3)` | `5`
 |===
 
 
-==== OrderedSet->lastIndexOf(Object) : Integer
+==== OrderedSet&#45;>lastIndexOf(Object) : Integer
 
 Returns the last index of the given object in the given set ([1..size]).
 
@@ -1246,11 +1246,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{1, 2, 3, 4}->lastIndexOf(3)` | `3`
+| `OrderedSet{1, 2, 3, 4}\->lastIndexOf(3)` | `3`
 |===
 
 
-==== Sequence->last() : Object
+==== Sequence&#45;>last() : Object
 
 Returns the last element of the given sequence.
 
@@ -1260,11 +1260,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->last()` | `'c'`
+| `Sequence{'a', 'b', 'c'}\->last()` | `'c'`
 |===
 
 
-==== OrderedSet->last() : Object
+==== OrderedSet&#45;>last() : Object
 
 Returns the last element of the given set.
 
@@ -1274,11 +1274,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->last()` | `'c'`
+| `OrderedSet{'a', 'b', 'c'}\->last()` | `'c'`
 |===
 
 
-==== Collection->max() : Number
+==== Collection&#45;>max() : Number
 
 Max element of the given collection if possible.
 
@@ -1288,12 +1288,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{1, 2, 3, 4}->max()` | `4`
-| `Sequence{1, 2, 3.14, 4}->max()` | `4`
+| `Sequence{1, 2, 3, 4}\->max()` | `4`
+| `Sequence{1, 2, 3.14, 4}\->max()` | `4`
 |===
 
 
-==== Collection->min() : Number
+==== Collection&#45;>min() : Number
 
 Min element of the given collection if possible.
 
@@ -1303,12 +1303,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{1, 2, 3, 4}->min()` | `1`
-| `Sequence{1, 2, 3.14, 4}->min()` | `1.0`
+| `Sequence{1, 2, 3, 4}\->min()` | `1`
+| `Sequence{1, 2, 3.14, 4}\->min()` | `1.0`
 |===
 
 
-==== Collection->notEmpty() : Boolean
+==== Collection&#45;>notEmpty() : Boolean
 
 Returns "true" when the input collection is not empty.
 
@@ -1318,12 +1318,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->notEmpty()` | `true`
-| `Sequence{}->notEmpty()` | `false`
+| `OrderedSet{'a', 'b', 'c'}\->notEmpty()` | `true`
+| `Sequence{}\->notEmpty()` | `false`
 |===
 
 
-==== Collection->one( x | ... ) : Boolean
+==== Collection&#45;>one( x | ... ) : Boolean
 
 Indicates if one and only one element of the given collection validates the given lambda.
 
@@ -1334,12 +1334,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->one(str \| str.equals('a'))` | `true`
-| `Sequence{'a', 'a', 'c'}->one(str \| str.equals('a'))` | `false`
+| `Sequence{'a', 'b', 'c'}\->one(str \| str.equals('a'))` | `true`
+| `Sequence{'a', 'a', 'c'}\->one(str \| str.equals('a'))` | `false`
 |===
 
 
-==== Sequence->prepend(Object) : Sequence
+==== Sequence&#45;>prepend(Object) : Sequence
 
 Inserts the given object in a copy of the given sequence at the first position.
 
@@ -1350,11 +1350,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->prepend('f')` | `Sequence{'f', 'a', 'b', 'c'}`
+| `Sequence{'a', 'b', 'c'}\->prepend('f')` | `Sequence{'f', 'a', 'b', 'c'}`
 |===
 
 
-==== OrderedSet->prepend(Object) : OrderedSet
+==== OrderedSet&#45;>prepend(Object) : OrderedSet
 
 Inserts the given object in a copy of the given set at the first position. If the set already contained the given object, it is moved to the first position.
 
@@ -1365,11 +1365,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->prepend('f')` | `OrderedSet{'f', 'a', 'b', 'c'}`
+| `OrderedSet{'a', 'b', 'c'}\->prepend('f')` | `OrderedSet{'f', 'a', 'b', 'c'}`
 |===
 
 
-==== Sequence->reject( x | ... ) : Sequence
+==== Sequence&#45;>reject( x | ... ) : Sequence
 
 Reject returns a filtered version of the specified sequence. Only elements for which the given "lambda" evaluates to false will be present in the returned sequence
 
@@ -1380,11 +1380,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->reject(str \| str.equals('a'))` | `Sequence{'b', 'c'}`
+| `Sequence{'a', 'b', 'c'}\->reject(str \| str.equals('a'))` | `Sequence{'b', 'c'}`
 |===
 
 
-==== OrderedSet->reject( x | ... ) : OrderedSet
+==== OrderedSet&#45;>reject( x | ... ) : OrderedSet
 
 Reject returns a filtered version of the specified set. Only elements for which the given "lambda" evaluates to false will be present in the returned set
 
@@ -1395,11 +1395,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->reject(str \| str.equals('a'))` | `OrderedSet{'b', 'c'}`
+| `OrderedSet{'a', 'b', 'c'}\->reject(str \| str.equals('a'))` | `OrderedSet{'b', 'c'}`
 |===
 
 
-==== Sequence->reverse() : Sequence
+==== Sequence&#45;>reverse() : Sequence
 
 Returns the given sequence in reversed order.
 
@@ -1409,11 +1409,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->reverse()` | `Sequence{'c', 'b', 'a'}`
+| `Sequence{'a', 'b', 'c'}\->reverse()` | `Sequence{'c', 'b', 'a'}`
 |===
 
 
-==== OrderedSet->reverse() : OrderedSet
+==== OrderedSet&#45;>reverse() : OrderedSet
 
 Returns the given set in reversed order.
 
@@ -1423,11 +1423,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->reverse()` | `OrderedSet{'c', 'b', 'a'}`
+| `OrderedSet{'a', 'b', 'c'}\->reverse()` | `OrderedSet{'c', 'b', 'a'}`
 |===
 
 
-==== Sequence->select( x | ... ) : Sequence
+==== Sequence&#45;>select( x | ... ) : Sequence
 
 Select returns a filtered version of the specified sequence. Only elements for which the given "lambda" evaluates to true will be present in the returned sequence.
 
@@ -1438,11 +1438,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->select(str \| str.equals('a'))` | `Sequence{'a'}`
+| `Sequence{'a', 'b', 'c'}\->select(str \| str.equals('a'))` | `Sequence{'a'}`
 |===
 
 
-==== OrderedSet->select( x | ... ) : OrderedSet
+==== OrderedSet&#45;>select( x | ... ) : OrderedSet
 
 Select returns a filtered version of the specified set. Only elements for which the given "lambda" evaluates to true will be present in the returned set.
 
@@ -1453,11 +1453,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->select(str \| str.equals('a'))` | `OrderedSet{'a'}`
+| `OrderedSet{'a', 'b', 'c'}\->select(str \| str.equals('a'))` | `OrderedSet{'a'}`
 |===
 
 
-==== Collection->sep(Object) : Sequence{Object}
+==== Collection&#45;>sep(Object) : Sequence{Object}
 
 Inserts the given separator between each elements of the given collection.
 
@@ -1468,12 +1468,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->sep('-')` | `Sequence{'a', '-', 'b', '-', 'c'}`
-| `OrderedSet{'a', 'b', 'c'}->sep('-')` | `Sequence{'a', '-', 'b', '-', 'c'}`
+| `Sequence{'a', 'b', 'c'}\->sep('-')` | `Sequence{'a', '-', 'b', '-', 'c'}`
+| `OrderedSet{'a', 'b', 'c'}\->sep('-')` | `Sequence{'a', '-', 'b', '-', 'c'}`
 |===
 
 
-==== Collection->sep(Object, Object, Object) : Sequence{Object}
+==== Collection&#45;>sep(Object, Object, Object) : Sequence{Object}
 
 Inserts the given separator between each elements of the given collection, the given prefix before the first element, and the given suffix after the last element.
 
@@ -1486,12 +1486,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->sep('[', '-', ']')` | `Sequence{'[', 'a', '-', 'b', '-', 'c', ']'}`
-| `Sequence{}->sep('[', '-', ']')` | `Sequence{'[', ']'}`
+| `Sequence{'a', 'b', 'c'}\->sep('[', '-', ']')` | `Sequence{'[', 'a', '-', 'b', '-', 'c', ']'}`
+| `Sequence{}\->sep('[', '-', ']')` | `Sequence{'[', ']'}`
 |===
 
 
-==== Collection->sep(Object, Object, Object, boolean) : Sequence{Object}
+==== Collection&#45;>sep(Object, Object, Object, boolean) : Sequence{Object}
 
 Inserts the given separator between each elements of the given collection, the given prefix before the first element, and the given suffix after the last element.
 
@@ -1505,13 +1505,13 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->sep('[', '-', ']', true)` | `Sequence{'[', 'a', '-', 'b', '-', 'c', ']'}`
-| `Sequence{}->sep('[', '-', ']', true)` | `Sequence{'[', ']'}`
-| `Sequence{}->sep('[', '-', ']', false)` | `Sequence{}`
+| `Sequence{'a', 'b', 'c'}\->sep('[', '-', ']', true)` | `Sequence{'[', 'a', '-', 'b', '-', 'c', ']'}`
+| `Sequence{}\->sep('[', '-', ']', true)` | `Sequence{'[', ']'}`
+| `Sequence{}\->sep('[', '-', ']', false)` | `Sequence{}`
 |===
 
 
-==== Collection->size() : Integer
+==== Collection&#45;>size() : Integer
 
 Returns the size of the specified collection
 
@@ -1521,12 +1521,12 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->size()` | `3`
-| `OrderedSet{'a', 'b', 'c', 'd'}->size()` | `4`
+| `Sequence{'a', 'b', 'c'}\->size()` | `3`
+| `OrderedSet{'a', 'b', 'c', 'd'}\->size()` | `4`
 |===
 
 
-==== Sequence->sortedBy( x | ... ) : Sequence
+==== Sequence&#45;>sortedBy( x | ... ) : Sequence
 
 Returns a sequence containing the elements of the original sequence ordered by the result of the given lamba
 
@@ -1537,11 +1537,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'aa', 'bbb', 'c'}->sortedBy(str \| str.size())` | `Sequence{'c', 'aa', 'bbb'}`
+| `Sequence{'aa', 'bbb', 'c'}\->sortedBy(str \| str.size())` | `Sequence{'c', 'aa', 'bbb'}`
 |===
 
 
-==== OrderedSet->sortedBy( x | ... ) : OrderedSet
+==== OrderedSet&#45;>sortedBy( x | ... ) : OrderedSet
 
 Returns a set containing the elements of the original set ordered by the result of the given lamba
 
@@ -1552,11 +1552,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'aa', 'bbb', 'c'}->sortedBy(str \| str.size())` | `OrderedSet{'c', 'aa', 'bbb'}`
+| `OrderedSet{'aa', 'bbb', 'c'}\->sortedBy(str \| str.size())` | `OrderedSet{'c', 'aa', 'bbb'}`
 |===
 
 
-==== Collection->startsWith(Collection) : Boolean
+==== Collection&#45;>startsWith(Collection) : Boolean
 
 Returns "true" if the sequence starts with other, "false" otherwise
 
@@ -1567,11 +1567,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->startsWith(Sequence{'a', 'b'})` | `true`
+| `Sequence{'a', 'b', 'c'}\->startsWith(Sequence{'a', 'b'})` | `true`
 |===
 
 
-==== OrderedSet->subOrderedSet(Integer, Integer) : OrderedSet
+==== OrderedSet&#45;>subOrderedSet(Integer, Integer) : OrderedSet
 
 Returns a subset of the given set
 
@@ -1583,11 +1583,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->subOrderedSet(1, 2)` | `OrderedSet{'a', 'b'}`
+| `OrderedSet{'a', 'b', 'c'}\->subOrderedSet(1, 2)` | `OrderedSet{'a', 'b'}`
 |===
 
 
-==== Sequence->subSequence(Integer, Integer) : Sequence
+==== Sequence&#45;>subSequence(Integer, Integer) : Sequence
 
 Returns a subset of the given sequence
 
@@ -1599,7 +1599,7 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->subSequence(1, 2)` | `Sequence{'a', 'b'}`
+| `Sequence{'a', 'b', 'c'}\->subSequence(1, 2)` | `Sequence{'a', 'b'}`
 |===
 
 
@@ -1622,8 +1622,8 @@ Parameters:
 
 |===
 | *Language* | *Expression* | *Result*
-| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}->removeAll(Sequence{'c', 'b', 'f'})` | `Sequence{'a'}`
-| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}->removeAll(OrderedSet{'c', 'b', 'f'})` | `Sequence{'a'}`
+| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}\->removeAll(Sequence{'c', 'b', 'f'})` | `Sequence{'a'}`
+| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}\->removeAll(OrderedSet{'c', 'b', 'f'})` | `Sequence{'a'}`
 |===
 
 
@@ -1645,11 +1645,11 @@ Parameters:
 
 |===
 | *Language* | *Expression* | *Result*
-| `Acceleo 3 (MTL)` | `OrderedSet{'a', 'b', 'c'}->removeAll(OrderedSet{'c', 'b', 'f'})` | `OrderedSet{'a'}`
+| `Acceleo 3 (MTL)` | `OrderedSet{'a', 'b', 'c'}\->removeAll(OrderedSet{'c', 'b', 'f'})` | `OrderedSet{'a'}`
 |===
 
 
-==== Collection->sum() : Number
+==== Collection&#45;>sum() : Number
 
 Sums elements of the given collection if possible.
 
@@ -1659,11 +1659,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{1, 2, 3, 4}->sum()` | `10`
+| `Sequence{1, 2, 3, 4}\->sum()` | `10`
 |===
 
 
-==== Sequence->union(Sequence) : Sequence
+==== Sequence&#45;>union(Sequence) : Sequence
 
 Returns a sequence containing all the elements of the first and second sequences
 
@@ -1674,11 +1674,11 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}->union(Sequence{'d', 'c'})` | `Sequence{'a', 'b', 'c', 'd'}`
+| `Sequence{'a', 'b', 'c'}\->union(Sequence{'d', 'c'})` | `Sequence{'a', 'b', 'c', 'd'}`
 |===
 
 
-==== OrderedSet->union(OrderedSet) : OrderedSet
+==== OrderedSet&#45;>union(OrderedSet) : OrderedSet
 
 Returns a set containing all the elements of the first and second sets
 
@@ -1689,7 +1689,7 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}->union(OrderedSet{'d', 'c'})` | `OrderedSet{'a', 'b', 'c', 'd'}`
+| `OrderedSet{'a', 'b', 'c'}\->union(OrderedSet{'d', 'c'})` | `OrderedSet{'a', 'b', 'c', 'd'}`
 |===
 
 === Services available for Comparables
@@ -1775,7 +1775,7 @@ Parameters:
 |===
 
 
-==== OrderedSet{EClass}->allInstances() : Sequence{EObject}
+==== OrderedSet{EClass}&#45;>allInstances() : Sequence{EObject}
 
 Returns all instances of each EClass from the OrderedSet
 
@@ -1785,7 +1785,7 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `{ecore::EPackage \| ecore::EClass}->allInstances()` | `Sequence{ePackage, eClass, ...}`
+| `{ecore::EPackage \| ecore::EClass}\->allInstances()` | `Sequence{ePackage, eClass, ...}`
 |===
 
 
@@ -2911,7 +2911,7 @@ Parameters:
 
 |_expression_ *.* _service_name_*(* ( _expression_ (*,* _expression_ ) * ) ? *)* |implicit collect |myVariable.toString() 
 
-|_expression_ *->* _service_name_*(* ( _expression_ (*,* _expression_ ) * ) ? *)* |call on the collection itself if the expression is not a collection it will be wrapped into an ordered set |mySequence->sep(',') 
+|_expression_ *\->* _service_name_*(* ( _expression_ (*,* _expression_ ) * ) ? *)* |call on the collection itself if the expression is not a collection it will be wrapped into an ordered set |mySequence\->sep(',')
 |===
 
 ==== Operators
@@ -3012,9 +3012,9 @@ As languages, AQL and MTL are very close yet there are some notable differences:
 
 There is no implicit variable reference. With this change, you can easily find out if you are using a feature of an object or a string representation of said object. As a result, instead of using `something`, you must use `self.something` if you want to access the feature named 'something' of the current object or 'something' if you want to retrieve the object named something.
 
-In a lambda expression, you must now define the name of the variable used for the iteration in order to easily identify which variable is used by an expression. In Acceleo MTL, you can write `Sequence{self}->collect(eAllContents(uml::Property))` and Acceleo will use the implicit iterator as a source of the operation eAllContents.
+In a lambda expression, you must now define the name of the variable used for the iteration in order to easily identify which variable is used by an expression. In Acceleo MTL, you can write `Sequence{self}\->collect(eAllContents(uml::Property))` and Acceleo will use the implicit iterator as a source of the operation eAllContents.
 
-The problem comes when using a lambda like `Sequence{self}->collect(something)`, we can't know if 'something' is a feature of 'self' or if it is another variable.
+The problem comes when using a lambda like `Sequence{self}\->collect(something)`, we can't know if 'something' is a feature of 'self' or if it is another variable.
 
 Using AQL, you will now have to write either `collect(m | m.eAllContents(uml::Property))` or `collect(m: uml::Model | eAllContents(uml::Property))`.
 
@@ -3040,7 +3040,7 @@ You can only have Sequences or OrderedSets as collections and as such the order 
 
 By careful reviewing the use of those collections in various Acceleo generators and Sirius Designers we have quickly found out that the lack of determinism in the order of the collections Sets and Bags was a major issue for our users. As a result, only two collections remain, the Sequence which can contain any kind of element and the OrderedSet which has a similar behavior except that it does not accept duplicates.
 
-Previously in Acceleo MTL, you could transform a literal into a collection by using the operator `->` on the literal directly. In Acceleo MTL, the collection created was a Bag which is not available anymore. It is recommended to use the extension notation like `Sequence{self}` or `OrderedSet{self}`. By default in AQL the created collection is an OrderedSet.
+Previously in Acceleo MTL, you could transform a literal into a collection by using the operator `\->` on the literal directly. In Acceleo MTL, the collection created was a Bag which is not available anymore. It is recommended to use the extension notation like `Sequence{self}` or `OrderedSet{self}`. By default in AQL the created collection is an OrderedSet.
 
 === Renamed operations
 

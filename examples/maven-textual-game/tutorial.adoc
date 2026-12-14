@@ -192,7 +192,7 @@ We need to generate a Javascript function like we did for the `Action`:
 The body should return:
 
 - `InRoom` a call to isCurrentRoom() with the `Room` `name` in a `String` as parameter.
-- `HasItems` a call to posessItems() with the array of `Item` `name` in a `String` as parameter. You can use the collection->sep(prefix, separator, suffix) service to generate the array.
+- `HasItems` a call to posessItems() with the array of `Item` `name` in a `String` as parameter. You can use the `+collection->sep(prefix, separator, suffix)+` service to generate the array.
 - `InRoomState` a call to isCurrentState() with the `RoomState` `name` in a `String` as parameter.
 
 You can implement the different templates and call them to replace generated TODOs.
