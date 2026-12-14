@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2015, 2025 Obeo.
+ * Copyright (c) 2015, 2026 Obeo.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -176,11 +176,11 @@ public class CollectionServices extends AbstractServiceProvider {
 		result = "The concatenation of the two specified collections.",
 		examples = {
 			@Example(
-				expression = "Sequence{'a', 'b', 'c'}.concat(Sequence{'d', 'e'})", result = "Sequence{'a', 'b', 'c', 'd', 'e'}",
+				expression = "Sequence{'a', 'b', 'c'}->concat(Sequence{'d', 'e'})", result = "Sequence{'a', 'b', 'c', 'd', 'e'}",
 				others = {
 					@Other(
 						language = Other.ACCELEO_3,
-						expression = "Sequence{'a', 'b', 'c'}.addAll(Sequence{'d', 'e'})",
+						expression = "Sequence{'a', 'b', 'c'}->addAll(Sequence{'d', 'e'})",
 						result = "Sequence{'a', 'b', 'c', 'd', 'e'}"
 					)
 				}
@@ -215,11 +215,11 @@ public class CollectionServices extends AbstractServiceProvider {
 		result = "The concatenation of the two specified collections.",
 		examples = {
 			@Example(
-				expression = "OrderedSet{'a', 'b', 'c'}.concat(Sequence{'d', 'e'})", result = "OrderedSet{'a', 'b', 'c', 'd', 'e'}",
+				expression = "OrderedSet{'a', 'b', 'c'}->concat(Sequence{'d', 'e'})", result = "OrderedSet{'a', 'b', 'c', 'd', 'e'}",
 				others = {
 					@Other(
 						language = Other.ACCELEO_3,
-						expression = "OrderedSet{'a', 'b', 'c'}.addAll(Sequence{'d', 'e'})",
+						expression = "OrderedSet{'a', 'b', 'c'}->addAll(Sequence{'d', 'e'})",
 						result = "OrderedSet{'a', 'b', 'c', 'd', 'e'}"
 					)
 				}
@@ -253,7 +253,7 @@ public class CollectionServices extends AbstractServiceProvider {
 		result = "The current sequence including the elements of the given collection.",
 		examples = {
 			@Example(
-				expression = "Sequence{'a', 'b', 'c'}.add(Sequence{'d', 'e'})", result = "Sequence{'a', 'b', 'c', 'd', 'e'}",
+				expression = "Sequence{'a', 'b', 'c'}->add(Sequence{'d', 'e'})", result = "Sequence{'a', 'b', 'c', 'd', 'e'}",
 				others = {
 					@Other(
 						language = Other.ACCELEO_3,
@@ -267,7 +267,7 @@ public class CollectionServices extends AbstractServiceProvider {
 				others = {
 					@Other(
 						language = Other.ACCELEO_3,
-						expression = "Sequence{'a', 'b', 'c'}.addAll(OrderedSet{'c', 'e'})",
+						expression = "Sequence{'a', 'b', 'c'}->addAll(OrderedSet{'c', 'e'})",
 						result = "Sequence{'a', 'b', 'c', 'c', 'e'}"
 					)
 				}
@@ -294,7 +294,7 @@ public class CollectionServices extends AbstractServiceProvider {
 				others = {
 					@Other(
 						language = Other.ACCELEO_3,
-						expression = "OrderedSet{'a', 'b', 'c'}.addAll(OrderedSet{'c', 'b', 'f'})",
+						expression = "OrderedSet{'a', 'b', 'c'}->addAll(OrderedSet{'c', 'b', 'f'})",
 						result = "OrderedSet{'a', 'b', 'c', 'f'}"
 					)
 				}
@@ -321,7 +321,7 @@ public class CollectionServices extends AbstractServiceProvider {
 				others = {
 					@Other(
 						language = Other.ACCELEO_3,
-						expression = "Sequence{'a', 'b', 'c'}.removeAll(Sequence{'c', 'b', 'f'})",
+						expression = "Sequence{'a', 'b', 'c'}->removeAll(Sequence{'c', 'b', 'f'})",
 						result = "Sequence{'a'}"
 					)
 				}
@@ -331,7 +331,7 @@ public class CollectionServices extends AbstractServiceProvider {
 				others = {
 					@Other(
 						language = Other.ACCELEO_3,
-						expression = "Sequence{'a', 'b', 'c'}.removeAll(OrderedSet{'c', 'b', 'f'})",
+						expression = "Sequence{'a', 'b', 'c'}->removeAll(OrderedSet{'c', 'b', 'f'})",
 						result = "Sequence{'a'}"
 					)
 				}
@@ -367,7 +367,7 @@ public class CollectionServices extends AbstractServiceProvider {
 				others = {
 					@Other(
 						language = Other.ACCELEO_3,
-						expression = "OrderedSet{'a', 'b', 'c'}.removeAll(OrderedSet{'c', 'b', 'f'})",
+						expression = "OrderedSet{'a', 'b', 'c'}->removeAll(OrderedSet{'c', 'b', 'f'})",
 						result = "OrderedSet{'a'}"
 					)
 				}

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2015, 2025 Obeo.
+ * Copyright (c) 2015, 2026 Obeo.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -225,7 +225,7 @@ public final class AQLHelpContentUtils {
 					if (others.size() > 0) {
 						servicesSection.append("*In other languages*").append(LS).append(LS);
 						servicesSection.append("|===").append(LS);
-						servicesSection.append("| *Language* | *Expression* | *Result* |").append(LS);
+						servicesSection.append("| *Language* | *Expression* | *Result*").append(LS);
 						for (Other alternate : others) {
 							servicesSection.append("| `").append(alternate.language().replace("|", "\\|"))
 									.append("` | `").append(alternate.expression().replace("|", "\\|"))

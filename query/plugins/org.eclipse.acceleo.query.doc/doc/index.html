@@ -1239,23 +1239,25 @@ the sizes of each name.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
 </colgroup>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Language</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Expression</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Result</strong></p></td>
-<td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Acceleo 3 (MTL)</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>anEPackage.oclAsType(ecore::EPackage)</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>anEPackage</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Acceleo 3 (MTL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>anEPackage.oclAsType(ecore::EClass)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>oclInvalid</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1668,7 +1670,7 @@ receiver: 42
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Result</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c'}.add(Sequence{'d', 'e'})</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c'}&#8594;add(Sequence{'d', 'e'})</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c', 'd', 'e'}</code></p></td>
 </tr>
 <tr>
@@ -1682,23 +1684,25 @@ receiver: 42
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
 </colgroup>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Language</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Expression</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Result</strong></p></td>
-<td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Acceleo 3 (MTL)</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c'} + Sequence{'d', 'e'}</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c', 'd', 'e'}</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Acceleo 3 (MTL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c'}&#8594;addAll(OrderedSet{'c', 'e'})</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c', 'c', 'e'}</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1742,17 +1746,20 @@ receiver: 42
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
 </colgroup>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Language</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Expression</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Result</strong></p></td>
-<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Acceleo 3 (MTL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OrderedSet{'a', 'b', 'c'}&#8594;addAll(OrderedSet{'c', 'b', 'f'})</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OrderedSet{'a', 'b', 'c', 'f'}</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -2186,7 +2193,7 @@ receiver: 42
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Result</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c'}.concat(Sequence{'d', 'e'})</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c'}&#8594;concat(Sequence{'d', 'e'})</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c', 'd', 'e'}</code></p></td>
 </tr>
 </tbody>
@@ -2196,17 +2203,20 @@ receiver: 42
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
 </colgroup>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Language</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Expression</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Result</strong></p></td>
-<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Acceleo 3 (MTL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c'}&#8594;addAll(Sequence{'d', 'e'})</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c', 'd', 'e'}</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -2240,7 +2250,7 @@ receiver: 42
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Result</strong></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OrderedSet{'a', 'b', 'c'}.concat(Sequence{'d', 'e'})</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OrderedSet{'a', 'b', 'c'}&#8594;concat(Sequence{'d', 'e'})</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>OrderedSet{'a', 'b', 'c', 'd', 'e'}</code></p></td>
 </tr>
 </tbody>
@@ -2250,17 +2260,20 @@ receiver: 42
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
 </colgroup>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Language</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Expression</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Result</strong></p></td>
-<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Acceleo 3 (MTL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OrderedSet{'a', 'b', 'c'}&#8594;addAll(Sequence{'d', 'e'})</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OrderedSet{'a', 'b', 'c', 'd', 'e'}</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -4458,23 +4471,25 @@ receiver: 42
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
 </colgroup>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Language</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Expression</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Result</strong></p></td>
-<td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Acceleo 3 (MTL)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c'}.removeAll(Sequence{'c', 'b', 'f'})</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c'}&#8594;removeAll(Sequence{'c', 'b', 'f'})</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a'}</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Acceleo 3 (MTL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a', 'b', 'c'}&#8594;removeAll(OrderedSet{'c', 'b', 'f'})</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Sequence{'a'}</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -4518,17 +4533,20 @@ receiver: 42
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
-<col style="width: 25%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
 </colgroup>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Language</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Expression</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Result</strong></p></td>
-<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Acceleo 3 (MTL)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OrderedSet{'a', 'b', 'c'}&#8594;removeAll(OrderedSet{'c', 'b', 'f'})</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OrderedSet{'a'}</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -7747,7 +7765,7 @@ receiver: 42
 <div class="sect2">
 <h3 id="typing">5.7. Typing</h3>
 <div class="paragraph">
-<p>AQL is way smarter than MTL regarding to the types of your expressions. As a result, you can combine expressions using multiple types quite easily. For example, this is a valid AQL expression <code>self.eContents(uml::Class).add(self.eContents(ecore::EClass)).name</code>. In Acceleo MTL, we could not use this behavior because Acceleo MTL had to fall back to the concept EObject which does not have a feature 'name' while AQL knows that the collection contains objects that are either 'uml::Class' or 'ecore::EClass' and both of those types have a feature named 'name'.</p>
+<p>AQL is way smarter than MTL regarding to the types of your expressions. As a result, you can combine expressions using multiple types quite easily. For example, this is a valid AQL expression <code>self.eContents(uml::Class)-&gt;add(self.eContents(ecore::EClass)).name</code>. In Acceleo MTL, we could not use this behavior because Acceleo MTL had to fall back to the concept EObject which does not have a feature 'name' while AQL knows that the collection contains objects that are either 'uml::Class' or 'ecore::EClass' and both of those types have a feature named 'name'.</p>
 </div>
 </div>
 <div class="sect2">
@@ -8325,7 +8343,7 @@ List&lt;ICompletionProposal&gt; proposals = completionResult.getProposals(new Ba
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-26 14:34:28 +0100
+Last updated 2026-12-14 14:31:47 +0100
 </div>
 </div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/styles/github.min.css">

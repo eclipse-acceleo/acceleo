@@ -275,7 +275,7 @@ Parameters:
 *In other languages*
 
 |===
-| *Language* | *Expression* | *Result* |
+| *Language* | *Expression* | *Result*
 | `Acceleo 3 (MTL)` | `anEPackage.oclAsType(ecore::EPackage)` | `anEPackage`
 | `Acceleo 3 (MTL)` | `anEPackage.oclAsType(ecore::EClass)` | `oclInvalid`
 |===
@@ -450,16 +450,16 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}.add(Sequence{'d', 'e'})` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
+| `Sequence{'a', 'b', 'c'}->add(Sequence{'d', 'e'})` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
 | `Sequence{'a', 'b', 'c'} + OrderedSet{'c', 'e'}` | `Sequence{'a', 'b', 'c', 'c', 'e'}`
 |===
 
 *In other languages*
 
 |===
-| *Language* | *Expression* | *Result* |
+| *Language* | *Expression* | *Result*
 | `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'} + Sequence{'d', 'e'}` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
-| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}.addAll(OrderedSet{'c', 'e'})` | `Sequence{'a', 'b', 'c', 'c', 'e'}`
+| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}->addAll(OrderedSet{'c', 'e'})` | `Sequence{'a', 'b', 'c', 'c', 'e'}`
 |===
 
 
@@ -480,8 +480,8 @@ Parameters:
 *In other languages*
 
 |===
-| *Language* | *Expression* | *Result* |
-| `Acceleo 3 (MTL)` | `OrderedSet{'a', 'b', 'c'}.addAll(OrderedSet{'c', 'b', 'f'})` | `OrderedSet{'a', 'b', 'c', 'f'}`
+| *Language* | *Expression* | *Result*
+| `Acceleo 3 (MTL)` | `OrderedSet{'a', 'b', 'c'}->addAll(OrderedSet{'c', 'b', 'f'})` | `OrderedSet{'a', 'b', 'c', 'f'}`
 |===
 
 
@@ -664,14 +664,14 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `Sequence{'a', 'b', 'c'}.concat(Sequence{'d', 'e'})` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
+| `Sequence{'a', 'b', 'c'}->concat(Sequence{'d', 'e'})` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
 |===
 
 *In other languages*
 
 |===
-| *Language* | *Expression* | *Result* |
-| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}.addAll(Sequence{'d', 'e'})` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
+| *Language* | *Expression* | *Result*
+| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}->addAll(Sequence{'d', 'e'})` | `Sequence{'a', 'b', 'c', 'd', 'e'}`
 |===
 
 
@@ -686,14 +686,14 @@ Parameters:
 
 |===
 | *Expression* | *Result*
-| `OrderedSet{'a', 'b', 'c'}.concat(Sequence{'d', 'e'})` | `OrderedSet{'a', 'b', 'c', 'd', 'e'}`
+| `OrderedSet{'a', 'b', 'c'}->concat(Sequence{'d', 'e'})` | `OrderedSet{'a', 'b', 'c', 'd', 'e'}`
 |===
 
 *In other languages*
 
 |===
-| *Language* | *Expression* | *Result* |
-| `Acceleo 3 (MTL)` | `OrderedSet{'a', 'b', 'c'}.addAll(Sequence{'d', 'e'})` | `OrderedSet{'a', 'b', 'c', 'd', 'e'}`
+| *Language* | *Expression* | *Result*
+| `Acceleo 3 (MTL)` | `OrderedSet{'a', 'b', 'c'}->addAll(Sequence{'d', 'e'})` | `OrderedSet{'a', 'b', 'c', 'd', 'e'}`
 |===
 
 
@@ -1621,9 +1621,9 @@ Parameters:
 *In other languages*
 
 |===
-| *Language* | *Expression* | *Result* |
-| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}.removeAll(Sequence{'c', 'b', 'f'})` | `Sequence{'a'}`
-| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}.removeAll(OrderedSet{'c', 'b', 'f'})` | `Sequence{'a'}`
+| *Language* | *Expression* | *Result*
+| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}->removeAll(Sequence{'c', 'b', 'f'})` | `Sequence{'a'}`
+| `Acceleo 3 (MTL)` | `Sequence{'a', 'b', 'c'}->removeAll(OrderedSet{'c', 'b', 'f'})` | `Sequence{'a'}`
 |===
 
 
@@ -1644,8 +1644,8 @@ Parameters:
 *In other languages*
 
 |===
-| *Language* | *Expression* | *Result* |
-| `Acceleo 3 (MTL)` | `OrderedSet{'a', 'b', 'c'}.removeAll(OrderedSet{'c', 'b', 'f'})` | `OrderedSet{'a'}`
+| *Language* | *Expression* | *Result*
+| `Acceleo 3 (MTL)` | `OrderedSet{'a', 'b', 'c'}->removeAll(OrderedSet{'c', 'b', 'f'})` | `OrderedSet{'a'}`
 |===
 
 
@@ -3048,7 +3048,7 @@ Some operations have been renamed. As such 'addAll' and 'removeAll' have been re
 
 === Typing
 
-AQL is way smarter than MTL regarding to the types of your expressions. As a result, you can combine expressions using multiple types quite easily. For example, this is a valid AQL expression `self.eContents(uml::Class).add(self.eContents(ecore::EClass)).name`. In Acceleo MTL, we could not use this behavior because Acceleo MTL had to fall back to the concept EObject which does not have a feature 'name' while AQL knows that the collection contains objects that are either 'uml::Class' or 'ecore::EClass' and both of those types have a feature named 'name'.
+AQL is way smarter than MTL regarding to the types of your expressions. As a result, you can combine expressions using multiple types quite easily. For example, this is a valid AQL expression `+self.eContents(uml::Class)->add(self.eContents(ecore::EClass)).name+`. In Acceleo MTL, we could not use this behavior because Acceleo MTL had to fall back to the concept EObject which does not have a feature 'name' while AQL knows that the collection contains objects that are either 'uml::Class' or 'ecore::EClass' and both of those types have a feature named 'name'.
 
 === null handling
 
